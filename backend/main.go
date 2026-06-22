@@ -8,12 +8,10 @@ import (
 )
 
 func main() {
-	// Koneksi DB dan Auto-Migrate
 	config.ConnectDatabase()
 
 	r := gin.Default()
 
-	// Simple CORS Middleware untuk React
 	r.Use(func(c *gin.Context) {
 		c.Writer.Header().Set("Access-Control-Allow-Origin", "*")
 		c.Writer.Header().Set("Access-Control-Allow-Methods", "POST, GET, OPTIONS")

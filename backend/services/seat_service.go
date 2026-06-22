@@ -4,43 +4,35 @@ import (
 	"errors"
 	"fmt"
 	"math/rand"
-	"time"
 )
 
-// Inisialisasi seed randomizer
-func init() {
-	rand.Seed(time.Now().UnixNano())
+type aircraftConfig struct {
+	rows    int
+	columns []string
+}
+
+var layouts = map[string]aircraftConfig{
+	"ATR":             {rows: 18, columns: []string{"A", "C", "D", "F"}},
+	"Airbus 320":      {rows: 32, columns: []string{"A", "B", "C", "D", "E", "F"}},
+	"Boeing 737 Max":  {rows: 32, columns: []string{"A", "B", "C", "D", "E", "F"}},
 }
 
 func GenerateUniqueSeats(aircraftType string) ([]string, error) {
-	var rows int
-	var letters []string
-
-	// Tentukan mapping berdasarkan tipe pesawat
-	switch aircraftType {
-	case "ATR":
-		rows = 18
-		letters = []string{"A", "C", "D", "F"}
-	case "Airbus 320", "Boeing 737 Max":
-		rows = 32
-		letters = []string{"A", "B", "C", "D", "E", "F"}
-	default:
+	cfg, ok := layouts[aircraftType]
+	if !ok {
 		return nil, errors.New("invalid aircraft type")
 	}
 
-	// Buat pool seluruh kursi yang tersedia
-	var seatPool []string
-	for r := 1; r <= rows; r++ {
-		for _, l := range letters {
-			seatPool = append(seatPool, fmt.Sprintf("%d%s", r, l))
+	seats := make([]string, 0, cfg.rows*len(cfg.columns))
+	for r := 1; r <= cfg.rows; r++ {
+		for _, col := range cfg.columns {
+			seats = append(seats, fmt.Sprintf("%d%s", r, col))
 		}
 	}
 
-	// Shuffle algoritma (Fisher-Yates)
-	rand.Shuffle(len(seatPool), func(i, j int) {
-		seatPool[i], seatPool[j] = seatPool[j], seatPool[i]
+	rand.Shuffle(len(seats), func(i, j int) {
+		seats[i], seats[j] = seats[j], seats[i]
 	})
 
-	// Ambil 3 kursi pertama yang sudah diacak
-	return seatPool[:3], nil
+	return seats[:3], nil
 }

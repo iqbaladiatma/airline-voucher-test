@@ -11,14 +11,14 @@ import (
 var DB *gorm.DB
 
 func ConnectDatabase() {
-	database, err := gorm.Open(sqlite.Open("vouchers.db"), &gorm.Config{})
+	db, err := gorm.Open(sqlite.Open("vouchers.db"), &gorm.Config{})
 	if err != nil {
-		log.Fatal("Failed to connect to database!", err)
+		log.Fatal("failed to connect to database: ", err)
 	}
 
-	if err = database.AutoMigrate(&models.Voucher{}); err != nil {
-		log.Fatal("Failed to auto-migrate database!", err)
+	if err = db.AutoMigrate(&models.Voucher{}); err != nil {
+		log.Fatal("failed to run migrations: ", err)
 	}
 
-	DB = database
+	DB = db
 }

@@ -3,12 +3,11 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    color-scheme: light dark;
-  }
-
   body {
-    @apply bg-gray-50 dark:bg-gray-950 text-gray-700 dark:text-gray-300 antialiased;
+    background-color: #fffdf7;
+    color: #1f2937;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     margin: 0;
   }
 
